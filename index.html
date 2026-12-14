@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人留言板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="logo">留言板项目</div>
+        <!-- 汉堡菜单按钮 (模拟 375px 宽度下的折叠) -->
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#profile">个人介绍</a></li>
+            <li><a href="#board">留言板</a></li>
+            <li><button id="themeToggle">切换暗黑模式</button></li>
+        </ul>
+    </nav>
+
+    <!-- 首页 & 问候语 & 点击计数 -->
+    <section id="home" class="section">
+        <h1>欢迎来到我的网站</h1>
+        <h2 id="greeting">你好！</h2>
+        <button id="changeGreetingBtn">切换问候语</button>
+        <div class="click-counter">
+            <p>本页面已被点击: <span id="clickCount">0</span> 次</p>
+        </div>
+    </section>
+
+    <!-- 个人介绍 -->
+    <section id="profile" class="section">
+        <h2>个人介绍</h2>
+        <p><strong>班级：</strong> kong wei 120242843</p>
+        <p>这是我的网络编程期末项目，包含了一个功能完整的留言板。</p>
+    </section>
+
+    <!-- 留言板 -->
+    <section id="board" class="section">
+        <h2>留言板</h2>
+        
+        <!-- 发布/修改表单 -->
+        <div class="form-group">
+            <input type="text" id="messageInput" placeholder="输入你的留言...">
+            <button id="submitBtn">发布留言</button>
+            <input type="hidden" id="editId" value=""> <!-- 用于记录正在编辑的ID -->
+        </div>
+
+        <!-- 按ID查询 -->
+        <div class="form-group search-group">
+            <input type="number" id="searchId" placeholder="输入编号查询">
+            <button id="searchBtn">按编号查找</button>
+            <button id="clearSearchBtn">显示全部</button>
+        </div>
+
+        <!-- 留言列表 -->
+        <ul id="messageList">
+            <!-- 留言将通过 JS 动态生成 -->
+        </ul>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

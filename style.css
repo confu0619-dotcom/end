@@ -1,0 +1,130 @@
+/* 定义全局变量，方便切换暗黑模式 */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --primary-color: #007bff;
+    --card-bg: #f9f9f9;
+}
+
+/* 暗黑模式变量 */
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --primary-color: #375a7f;
+    --card-bg: #1e1e1e;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 导航栏基础样式 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 15px 20px;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+.menu-btn {
+    display: none; /* 默认隐藏，在手机端显示 */
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* 核心响应式：老师要求的 375px 宽度演示 */
+@media (max-width: 375px) {
+    .menu-btn {
+        display: block; /* 显示汉堡菜单 */
+    }
+    .nav-links {
+        display: none; /* 默认隐藏菜单 */
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--card-bg);
+        padding: 10px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .nav-links.active {
+        display: flex; /* 点击后显示菜单 */
+    }
+}
+
+/* 布局与表单 */
+.section {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+input[type="text"], input[type="number"] {
+    padding: 10px;
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+/* 留言列表样式 */
+#messageList {
+    list-style: none;
+    padding: 0;
+}
+#messageList li {
+    background-color: var(--card-bg);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.msg-info {
+    display: flex;
+    flex-direction: column;
+}
+.msg-id {
+    font-size: 0.8em;
+    color: gray;
+    margin-bottom: 5px;
+}
+.msg-actions button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    font-size: 0.9em;
+}
+.delete-btn { background-color: #dc3545; }
+.edit-btn { background-color: #28a745; }

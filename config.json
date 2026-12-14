@@ -1,0 +1,5 @@
+{
+  "apiUrl": "https://your-api-url-here.com",
+  "apiKey": "YOUR_FAKE_API_KEY_FOR_TESTING",
+  "note": "请勿将真实的API密钥上传到GitHub"
+}
